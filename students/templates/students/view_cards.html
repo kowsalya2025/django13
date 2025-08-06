@@ -1,0 +1,16 @@
+{% extends "students/base.html" %}
+
+{% block content %}
+<h2>All Student ID Cards</h2>
+<div style="display: flex; flex-wrap: wrap;">
+    {% for student in students %}
+        <div style="border: 1px solid #333; margin: 10px; padding: 10px; width: 200px;">
+            <img src="{{ student.photo.url }}" width="100%" height="150" style="object-fit: cover;">
+            <p><strong>ID:</strong> {{ student.student_id }}</p>
+            <p><strong>Name:</strong> {{ student.name }}</p>
+            <p><strong>Class:</strong> {{ student.student_class }}</p>
+            <p><strong>Section:</strong> {{ student.section }}</p>
+        </div>
+    {% endfor %}
+</div>
+{% endblock %}
